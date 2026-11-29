@@ -9,7 +9,7 @@
  },
  "gnews_insurtech": {
   "status": "ok",
-  "last": "2026-11-27"
+  "last": "2026-11-28"
  },
  "gnews_sg_companies_1": {
   "status": "ok",
@@ -40,7 +40,7 @@
   "last": "2026-11-02"
  },
  "gnews_hk_companies_4": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-11-23"
  },
  "gnews_hk_regulator": {
@@ -97,11 +97,11 @@
  },
  "gnews_kr_companies_2": {
   "status": "ok",
-  "last": "2026-11-27"
+  "last": "2026-11-28"
  },
  "gnews_kr_companies_3": {
   "status": "ok",
-  "last": "2026-11-28"
+  "last": "2026-11-29"
  },
  "gnews_kr_en": {
   "status": "ok",
@@ -125,7 +125,7 @@
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
-  "last": "2026-11-27"
+  "last": "2026-11-28"
  },
  "gnews_us_nyl": {
   "status": "ok",
@@ -149,7 +149,7 @@
  },
  "gnews_us_john_hancock": {
   "status": "ok",
-  "last": "2026-11-26"
+  "last": "2026-11-28"
  },
  "gnews_us_guardian": {
   "status": "ok",
@@ -161,7 +161,7 @@
  },
  "gnews_us_mutual_omaha": {
   "status": "ok",
-  "last": "2026-11-26"
+  "last": "2026-11-28"
  },
  "gnews_consultants": {
   "status": "ok",
@@ -173,7 +173,7 @@
  },
  "gnews_ratings_2": {
   "status": "ok",
-  "last": "2026-11-25"
+  "last": "2026-11-28"
  },
  "gnews_wsj_insurance": {
   "status": "ok",
@@ -197,7 +197,7 @@
  },
  "gnews_product_launch_zh": {
   "status": "ok",
-  "last": "2026-11-27"
+  "last": "2026-11-28"
  },
  "gnews_hive_insurance": {
   "status": "ok",
@@ -212,11 +212,11 @@
   "last": "2026-11-27"
  },
  "gnews_munichre": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-11-23"
  },
  "gnews_air": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-11-23"
  },
  "gnews_mas": {
@@ -224,7 +224,7 @@
   "last": "2026-11-27"
  },
  "gnews_hkia": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-11-22"
  },
  "gnews_liaj": {
@@ -237,7 +237,7 @@
  },
  "gnews_pingan": {
   "status": "ok",
-  "last": "2026-11-27"
+  "last": "2026-11-28"
  },
  "gnews_sompo": {
   "status": "ok",
@@ -301,7 +301,7 @@
  },
  "gnews_my_lifers_2": {
   "status": "ok",
-  "last": "2026-11-25"
+  "last": "2026-11-28"
  },
  "hkia_rss": {
   "status": "ok",
