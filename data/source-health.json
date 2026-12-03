@@ -21,7 +21,7 @@
  },
  "gnews_sg_companies_3": {
   "status": "ok",
-  "last": "2026-12-01"
+  "last": "2026-12-02"
  },
  "gnews_sg_regulator": {
   "status": "ok",
@@ -97,7 +97,7 @@
  },
  "gnews_kr_companies_2": {
   "status": "ok",
-  "last": "2026-12-01"
+  "last": "2026-12-03"
  },
  "gnews_kr_companies_3": {
   "status": "ok",
@@ -113,7 +113,7 @@
  },
  "gnews_kr_industry": {
   "status": "ok",
-  "last": "2026-12-02"
+  "last": "2026-12-03"
  },
  "gnews_reinsurers": {
   "status": "ok",
@@ -121,7 +121,7 @@
  },
  "gnews_us_massmutual": {
   "status": "ok",
-  "last": "2026-12-01"
+  "last": "2026-12-03"
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
@@ -161,7 +161,7 @@
  },
  "gnews_us_mutual_omaha": {
   "status": "ok",
-  "last": "2026-11-30"
+  "last": "2026-12-02"
  },
  "gnews_consultants": {
   "status": "ok",
@@ -169,11 +169,11 @@
  },
  "gnews_ratings_1": {
   "status": "ok",
-  "last": "2026-12-02"
+  "last": "2026-12-03"
  },
  "gnews_ratings_2": {
   "status": "ok",
-  "last": "2026-12-01"
+  "last": "2026-12-02"
  },
  "gnews_wsj_insurance": {
   "status": "ok",
@@ -181,7 +181,7 @@
  },
  "gnews_bloomberg_insurance": {
   "status": "ok",
-  "last": "2026-12-01"
+  "last": "2026-12-02"
  },
  "gnews_sina_insurance": {
   "status": "ok",
@@ -224,8 +224,8 @@
   "last": "2026-12-01"
  },
  "gnews_hkia": {
-  "status": "overdue",
-  "last": "2026-11-22"
+  "status": "ok",
+  "last": "2026-12-02"
  },
  "gnews_liaj": {
   "status": "ok",
@@ -325,7 +325,7 @@
  },
  "air_news": {
   "status": "ok",
-  "last": "2026-12-02"
+  "last": "2026-12-03"
  },
  "lia_sg": {
   "status": "ok",
