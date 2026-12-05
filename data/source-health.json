@@ -89,7 +89,7 @@
  },
  "gnews_jp_mini": {
   "status": "ok",
-  "last": "2026-12-02"
+  "last": "2026-12-03"
  },
  "gnews_kr_companies_1": {
   "status": "ok",
@@ -121,11 +121,11 @@
  },
  "gnews_us_massmutual": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-05"
  },
  "gnews_us_nyl": {
   "status": "ok",
@@ -137,7 +137,7 @@
  },
  "gnews_us_prudential": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_us_pacific_life": {
   "status": "ok",
@@ -149,7 +149,7 @@
  },
  "gnews_us_john_hancock": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_us_guardian": {
   "status": "ok",
@@ -169,15 +169,15 @@
  },
  "gnews_ratings_1": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_ratings_2": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_wsj_insurance": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_bloomberg_insurance": {
   "status": "ok",
@@ -189,7 +189,7 @@
  },
  "gnews_esg_insurance": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_product_launch_en": {
   "status": "ok",
@@ -209,7 +209,7 @@
  },
  "gnews_swissre": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_munichre": {
   "status": "ok",
@@ -233,11 +233,11 @@
  },
  "gnews_greateastern": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "gnews_pingan": {
   "status": "ok",
-  "last": "2026-12-04"
+  "last": "2026-12-05"
  },
  "gnews_sompo": {
   "status": "ok",
@@ -301,7 +301,7 @@
  },
  "gnews_my_lifers_2": {
   "status": "ok",
-  "last": "2026-12-01"
+  "last": "2026-12-04"
  },
  "hkia_rss": {
   "status": "ok",
@@ -321,7 +321,7 @@
  },
  "ib_asia": {
   "status": "ok",
-  "last": "2026-12-03"
+  "last": "2026-12-04"
  },
  "air_news": {
   "status": "ok",
@@ -345,7 +345,7 @@
  },
  "sompo_hd": {
   "status": "ok",
-  "last": "2026-11-19"
+  "last": "2026-12-04"
  },
  "munichre_news": {
   "status": "ok",
