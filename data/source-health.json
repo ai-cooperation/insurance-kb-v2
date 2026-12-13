@@ -29,7 +29,7 @@
  },
  "gnews_hk_companies_1": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_hk_companies_2": {
   "status": "ok",
@@ -57,7 +57,7 @@
  },
  "gnews_cn_companies_2": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_cn_companies_3": {
   "status": "ok",
@@ -113,7 +113,7 @@
  },
  "gnews_kr_industry": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_reinsurers": {
   "status": "ok",
@@ -149,7 +149,7 @@
  },
  "gnews_us_john_hancock": {
   "status": "ok",
-  "last": "2026-12-10"
+  "last": "2026-12-11"
  },
  "gnews_us_guardian": {
   "status": "ok",
@@ -169,7 +169,7 @@
  },
  "gnews_ratings_1": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_ratings_2": {
   "status": "ok",
@@ -189,7 +189,7 @@
  },
  "gnews_esg_insurance": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_product_launch_en": {
   "status": "ok",
@@ -197,7 +197,7 @@
  },
  "gnews_product_launch_zh": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-13"
  },
  "gnews_hive_insurance": {
   "status": "ok",
@@ -237,7 +237,7 @@
  },
  "gnews_pingan": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_sompo": {
   "status": "ok",
@@ -249,11 +249,11 @@
  },
  "gnews_lia_sg": {
   "status": "ok",
-  "last": "2026-11-12"
+  "last": "2026-11-30"
  },
  "gnews_hannover_re": {
   "status": "ok",
-  "last": "2026-12-07"
+  "last": "2026-12-10"
  },
  "gnews_tw_lifers": {
   "status": "ok",
@@ -273,7 +273,7 @@
  },
  "gnews_in_industry": {
   "status": "ok",
-  "last": "2026-12-11"
+  "last": "2026-12-12"
  },
  "gnews_id_lifers": {
   "status": "ok",
