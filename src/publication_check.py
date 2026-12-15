@@ -2,8 +2,8 @@
 
 2026-09-10: the crawler succeeded while Git push failed on a 100 MiB index.
 Run before push/deploy; existing workflow failure notifications carry this error.
-Keep immutable objects: capacity exhaustion requires a reviewed retention plan,
-never automatic deletion of citation targets.
+Never delete citation targets to pass this gate. src/agent_retention.py is the
+reviewed retention plan: it runs first and keeps everything this gate reads.
 """
 import argparse
 import json

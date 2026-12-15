@@ -4,6 +4,8 @@ Invariant (2026-09-10): full-history master-index exceeded GitHub's 100 MiB
 limit in run 33473728371. Commit 87210da partitioned browser output only.
 Never write an all-history article array back to the current manifest.
 Snapshots/objects are retained so an old citation survives later corrections.
+Only the published copy in data/agent is pruned, by src/agent_retention.py;
+index/ is the source of truth and keeps every version.
 """
 from __future__ import annotations
 

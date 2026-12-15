@@ -116,17 +116,65 @@ Run migration in an isolated checkout after small heterogeneous samples pass.
 Deploy MCP code and the D1 schema before publishing a manifest that requires
 them. The app receives source data during its existing Pages deployment; D1 is
 advanced only after both production aliases serve that exact snapshot.
-Do not push or deploy without the user's release authorization. Retain old
-snapshots; no automatic garbage collection in this change. Restore a prior
+Do not push or deploy without the user's release authorization. Published Agent
+versions follow "Retention of published Agent versions" below; `index/` keeps
+every snapshot. Restore a prior
 manifest for storage rollback; deploy prior code/data together for rollback.
-Repository total growth and snapshot retention require later operational
+Repository total growth requires later operational
 review, but no single all-history article array remains on the write path.
 The gate stops at 50 MiB per staged Git blob, 20 MiB per public asset and
 15,000 public files, with the existing workflow failure alert. This is an early
-capacity gate, not unlimited retention. Immutable snapshots consume extra storage;
-review retention/storage before these budgets are approached. Never remove old
-citation targets to make a failing build pass. Browser monthly files retain their
+capacity gate, not unlimited retention. Never remove a version the Wiki cites
+to make a failing build pass. Browser monthly files retain their
 existing layout; their size is checked, not silently repartitioned by this patch.
+
+## Retention of published Agent versions (2026-12-15)
+
+`src/agent_retention.py` removes files under `frontend/public/data/agent` that
+no kept version can reach. The crawler runs it on every round, after
+`agent_publication` and before `publication_check`.
+
+Who reads an old version:
+
+| Reader | What it reads | Kept because |
+|---|---|---|
+| `publication_check` | current manifests; for each Wiki source: cited snapshot, catalog, shard | RET-2, RET-3 |
+| `agent_publication` (D1 delta) | the manifest and shards current before this run | it runs before pruning |
+| MCP `get_article` / `get_wiki` | any `snapshot_id` the client sends | RET-2, RET-3 only |
+| MCP `list_articles` cursor | its pinned version, up to 48 hours | RET-2 |
+| `monthly_draft` | the current article version only | RET-2 |
+| `translation_batch_check`, D1 sync, `verify_live` | current manifests, or a manifest from Git | never reads old files |
+| `translation_backfill` | `index/` snapshots | out of scope, untouched |
+| Browser, including pages already open | `data/*.json`, never `data/agent` | unaffected |
+
+A citation that a person or another AI client saved elsewhere stops resolving
+once its version leaves the window, unless a kept Wiki cites the same version.
+
+| ID | Rule | Test (`tests/test_agent_retention.py`) |
+|---|---|---|
+| RET-1 | The default run only lists files; `--apply` deletes exactly that list | `test_dry_run_lists_exact_unreachable_files_and_changes_nothing` |
+| RET-2 | Keep the latest 28 published article versions, including the current one, complete, with the Wikis published beside them. Order comes from Git, not dates | `test_keeps_recent_versions_complete`, `test_recency_is_publication_order_*`, `test_version_built_this_run_*`, `test_wiki_version_published_*` |
+| RET-3 | Keep every version a kept Wiki cites, complete, at any age; the publication gate passes afterwards | `test_version_cited_by_wiki_survives_*`, `test_reference_added_by_a_future_schema_*` |
+| RET-4 | One missing, corrupt or malformed reference aborts before any deletion | `test_unresolved_reference_aborts_*` (12 kinds of damage), `test_command_fails_*` |
+| RET-5 | A second run changes nothing; rebuilding derived data restores nothing | `test_second_run_*`, `test_rebuilding_after_prune_*` |
+| RET-6 | Only hash-named files in `snapshots/`, `catalogs/` and `objects/` are candidates | `test_never_touches_files_outside_*`, `test_symlink_*` |
+| RET-7 | If Git cannot prove publication order: a shallow checkout aborts, a squashed history keeps everything | `test_shallow_*`, `test_squashed_*`, `test_raising_the_limit_*` |
+| RET-8 | Only `crawl.yml` prunes, between build and gate; failure fails the job and alerts; deletions join the crawl commit | `test_crawl_prunes_*`, `test_only_the_crawler_prunes`, `test_deletions_and_new_version_*` |
+
+Production detector: the existing 15,000-file gate and crawl failure alert. Each
+crawl log also prints the files kept and removed by class.
+
+Why 28: about 14 days at two crawls a day, the same window in which a failed D1
+sync plan can be recovered. The hard floor is the 48-hour list cursor; the
+busiest 48 hours so far published 12 versions. Change `KEEP_VERSIONS`, or pass
+`--keep-versions`, to adjust it.
+
+Recovery: deleted files remain in Git history. `git log --diff-filter=D --
+frontend/public/data/agent/snapshots/<id>.json` finds the commit; restore with
+`git checkout <commit>^ --` followed by the `snapshots`, `catalogs` and `objects`
+folders of `frontend/public/data/agent`. Do not restore the two manifests, which
+would roll the site back. The next crawl prunes the files again unless the limit
+is raised or a Wiki cites them. To stop pruning, remove the step from `crawl.yml`.
 
 Compatibility change for custom MCP clients: `search_articles` 0.5.1 no longer
 accepts or emits a continuation cursor; restart old partial searches with the
