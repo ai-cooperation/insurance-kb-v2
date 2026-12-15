@@ -106,7 +106,19 @@ jobs:
           python build_frontend_data.py
           python build_wiki_json.py
           python -m src.agent_publication
-          python -m src.publication_check
+
+      - name: Prune unreachable Agent versions
+        # Each publication adds ~75 immutable files; without this the gate below
+        # stops the crawler at 15,000 public files. Order matters: after the new
+        # version exists, before the gate, so the gate checks the pruned tree
+        # and the deletions join this run's commit (git add -A).
+        # Publication order is read from Git history: keep fetch-depth: 0 above.
+        # Any unresolved reference deletes nothing and fails the job, which the
+        # last step reports. Do not add "|| true" or a similar step elsewhere.
+        run: python -m src.agent_retention --apply
+
+      - name: Check publication
+        run: python -m src.publication_check
 
       - name: Source health check
         # Per-source freshness alarm (state transitions -> ops-inbox issue).
