@@ -221,12 +221,15 @@ def crawl_http(source: dict) -> list:
     """Crawl a web page for links and titles.
 
     Per-source tuning via optional source keys (see sources._src):
-    timeout / min_title_len / url_must_contain.
+    timeout / min_title_len / url_must_contain / title_selector /
+    date_selector.
     """
     url = source["url"]
     source_id = source["id"]
     min_title_len = source.get("min_title_len", 20)
     url_must_contain = source.get("url_must_contain", "")
+    title_selector = source.get("title_selector", "")
+    date_selector = source.get("date_selector", "")
     results = []
     try:
         resp = requests.get(url, headers=HEADERS, timeout=source.get("timeout", 15))
@@ -254,7 +257,28 @@ def crawl_http(source: dict) -> list:
                     continue
             elif not _is_article_url(full_url):
                 continue
-            title = a_tag.get_text(strip=True)
+            title_tag = a_tag.select_one(title_selector) if title_selector else a_tag
+            if title_tag is None:
+                continue
+            published = ""
+            date_text = ""
+            if date_selector:
+                date_tag = a_tag.select_one(date_selector)
+                if date_tag is None:
+                    logger.warning("Missing listing date for %s: %s", source_id, full_url)
+                    continue
+                date_text = date_tag.get_text(strip=True)
+                try:
+                    published = datetime.strptime(date_text, "%Y.%m.%d").date().isoformat()
+                except ValueError:
+                    logger.warning("Invalid listing date for %s: %s (%s)", source_id, full_url, date_text)
+                    continue
+            title = (
+                title_tag.get_text(" ", strip=True)
+                if title_selector else a_tag.get_text(strip=True)
+            )
+            if date_text:
+                title = title.replace(date_text, "", 1).strip()
             # Strip trailing file-size/id parentheticals from PDF anchor
             # text, e.g. Sumitomo's 「…の公表について(5202812)」
             title = re.sub(r"\(\d{4,}\)\s*$", "", title).strip()
@@ -271,6 +295,7 @@ def crawl_http(source: dict) -> list:
                     source_id=source_id,
                     title=title[:200],
                     url=full_url,
+                    published=published,
                 )
             )
             if len(results) >= source.get("max_items", 10_000):
