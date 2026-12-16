@@ -41,7 +41,7 @@
  },
  "gnews_hk_companies_4": {
   "status": "ok",
-  "last": "2026-12-15"
+  "last": "2026-12-16"
  },
  "gnews_hk_regulator": {
   "status": "ok",
@@ -62,6 +62,10 @@
  "gnews_cn_companies_3": {
   "status": "ok",
   "last": "2026-12-16"
+ },
+ "gnews_cn_harbour_life": {
+  "status": "ok",
+  "last": "2026-12-11"
  },
  "gnews_cn_industry": {
   "status": "ok",
@@ -181,7 +185,7 @@
  },
  "gnews_bloomberg_insurance": {
   "status": "ok",
-  "last": "2026-12-15"
+  "last": "2026-12-16"
  },
  "gnews_sina_insurance": {
   "status": "ok",
@@ -209,7 +213,7 @@
  },
  "gnews_swissre": {
   "status": "ok",
-  "last": "2026-12-15"
+  "last": "2026-12-16"
  },
  "gnews_munichre": {
   "status": "ok",
@@ -301,7 +305,7 @@
  },
  "gnews_my_lifers_2": {
   "status": "ok",
-  "last": "2026-12-15"
+  "last": "2026-12-16"
  },
  "hkia_rss": {
   "status": "ok",
@@ -370,5 +374,17 @@
  "cpic_health": {
   "status": "overdue",
   "last": "none-in-window"
+ },
+ "xiaoyusan_products": {
+  "status": "ok",
+  "last": "2026-12-16"
+ },
+ "xiaoyusan_articles": {
+  "status": "ok",
+  "last": "2026-12-16"
+ },
+ "xiaoyusan_super_mario_18_backfill": {
+  "status": "ok",
+  "last": "2026-11-27"
  }
 }
