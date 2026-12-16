@@ -37,6 +37,9 @@ _INSURANCE_TERMS = re.compile(
 _INSURANCE_SOURCES = {
     "hkia_rss", "air_news", "lia_sg", "greateastern", "aia_hk",
     "pingan", "sompo_hd", "munichre_news", "mas_media",
+    # 小雨傘 first-party catalogue uses 重疾險 in titles; an absent AI summary
+    # must not hide a verified insurance launch (2026-12-16 backfill).
+    "xiaoyusan_products", "xiaoyusan_articles",
 }
 
 
