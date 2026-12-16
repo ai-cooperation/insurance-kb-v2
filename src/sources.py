@@ -56,6 +56,9 @@ def _src(id_, name, url, method="rss", region="全球", type_="新聞聚合", **
       max_items         crawl_http cap per run (listing pages are
                         newest-first; prevents first-crawl archive floods
                         being ingested with today's date)
+      title_selector    CSS selector inside each article link for its title
+      date_selector     CSS selector inside each article link for YYYY.MM.DD
+                        publication date; malformed/missing dates are skipped
       days              lookback window for crawl_json (default 45)
     """
     return {
@@ -125,6 +128,12 @@ _GNEWS_EXISTING = [
          _gnews("泰康人寿 OR 阳光保险 OR 富德生命人寿 OR 工银安盛",
                 lang="zh-Hans", country="CN"),
          region="中國"),
+    # 2026-12-16: 海港人壽 is Shenzhen state-capital controlled; it is not
+    # covered by the existing insurer names or the former 恒大人壽 name.
+    # Standalone query avoids burying its small news volume in a broad OR feed.
+    _src("gnews_cn_harbour_life", "海港人壽",
+         _gnews('"海港人寿"', days=30, lang="zh-Hans", country="CN"),
+         region="中國", type_="保險公司"),
     _src("gnews_cn_industry", "中國保險監管",
          _gnews("中国 保险 监管", lang="zh-Hans", country="CN"), region="中國"),
     _src("gnews_jp_companies_ja", "日本保險公司（日文）",
@@ -482,12 +491,31 @@ _HTTP_BACKUP = [
          "https://www.cpic.com.cn/jkx/gytbal/rdxw/",
          method="http", region="中國", type_="保險公司", timeout=25,
          url_must_contain="/c/"),
+    # The broker's public catalogue exposes product cards and article links.
+    # Google News did not return its Super Mario 18 launch in a 30-day query
+    # on 2026-12-16, so retain these direct first-party discovery paths.
+    _src("xiaoyusan_products", "小雨傘產品",
+         "https://www.xiaoyusan.com/bxzs",
+         method="http", region="中國", type_="保險中介", timeout=25,
+         min_title_len=8, url_must_contain="/insurance/detail", max_items=20),
+    _src("xiaoyusan_articles", "小雨傘保險文章",
+         "https://www.xiaoyusan.com/bxzs",
+         method="http", region="中國", type_="保險中介", timeout=25,
+         min_title_len=15, url_must_contain="/shk/wkpage/bxzs/",
+         title_selector=".article_title", date_selector=".article_date",
+         max_items=20),
+    # One-time 2026-11-27 launch backfill. Exact URL filter prevents the
+    # historical page from importing unrelated posts; remove after verified.
+    _src("xiaoyusan_super_mario_18_backfill", "小雨傘超級瑪麗18號補刊",
+         "https://www.xiaoyusan.com/bxzs?page=246",
+         method="http", region="中國", type_="保險中介", timeout=25,
+         min_title_len=15, url_must_contain="/300017627",
+         title_selector=".article_title", date_selector=".article_date",
+         max_items=1),
 ]
 
 # ---------------------------------------------------------------------------
-# Combined: 93 sources (85 as of 2026-07 + 8 source expansion 2026-07-09:
-# shinnihon x2 / insnews / IB Asia direct RSS, sumitomo / cpic x2 http,
-# nissay json)
+# Combined: 97 sources (93 prior + 3 permanent sources + 1 one-time backfill).
 # ---------------------------------------------------------------------------
 SOURCES = _GNEWS_EXISTING + _GNEWS_NEW + _GNEWS_ASIA_LIFE + _OFFICIAL_RSS + _HTTP_BACKUP
 
