@@ -504,18 +504,10 @@ _HTTP_BACKUP = [
          min_title_len=15, url_must_contain="/shk/wkpage/bxzs/",
          title_selector=".article_title", date_selector=".article_date",
          max_items=20),
-    # One-time 2026-11-27 launch backfill. Exact URL filter prevents the
-    # historical page from importing unrelated posts; remove after verified.
-    _src("xiaoyusan_super_mario_18_backfill", "小雨傘超級瑪麗18號補刊",
-         "https://www.xiaoyusan.com/bxzs?page=246",
-         method="http", region="中國", type_="保險中介", timeout=25,
-         min_title_len=15, url_must_contain="/300017627",
-         title_selector=".article_title", date_selector=".article_date",
-         max_items=1),
 ]
 
 # ---------------------------------------------------------------------------
-# Combined: 97 sources (93 prior + 3 permanent sources + 1 one-time backfill).
+# Combined: 96 sources (93 prior + 3 permanent sources).
 # ---------------------------------------------------------------------------
 SOURCES = _GNEWS_EXISTING + _GNEWS_NEW + _GNEWS_ASIA_LIFE + _OFFICIAL_RSS + _HTTP_BACKUP
 

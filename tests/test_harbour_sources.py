@@ -1,6 +1,7 @@
 from urllib.parse import parse_qs, urlsplit
 
 from src.crawler import crawl_source
+from src.quality_gate import check_relevance
 from src.sources import SOURCES
 
 
@@ -22,10 +23,16 @@ def test_harbour_sources_cover_insurer_product_and_broker_articles():
     assert articles["title_selector"] == ".article_title"
     assert articles["date_selector"] == ".article_date"
 
-    backfill = sources["xiaoyusan_super_mario_18_backfill"]
-    assert backfill["url"] == "https://www.xiaoyusan.com/bxzs?page=246"
-    assert backfill["url_must_contain"] == "/300017627"
-    assert backfill["max_items"] == 1
+    assert "xiaoyusan_super_mario_18_backfill" not in sources
+
+
+def test_broker_launch_is_relevant_without_an_ai_summary():
+    assert check_relevance({
+        "source_id": "xiaoyusan_articles",
+        "title": "超级玛丽18号11月30日上线！成人重疾险测评",
+        "snippet": "",
+        "summary_zh": "",
+    })
 
 
 def test_broker_listing_extracts_article_title_and_original_date(monkeypatch):
