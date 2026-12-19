@@ -73,6 +73,10 @@ jobs:
           project_id: ${{ vars.VERTEX_PROJECT_ID }}
           workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GCP_VERTEX_SERVICE_ACCOUNT }}
+          # 2026-12-19: credentials-file path failed every run since 11/27 with
+          # 403 USER_PROJECT_DENIED on iamcredentials (ops-inbox #49). Mint the
+          # access token here, the same path translation-cloud-smoke.yml verified.
+          token_format: access_token
           create_credentials_file: true
           export_environment_variables: true
 
@@ -80,6 +84,7 @@ jobs:
         env:
           VERTEX_PROJECT_ID: ${{ vars.VERTEX_TRANSLATION_ENABLED == 'true' && vars.VERTEX_PROJECT_ID || '' }}
           VERTEX_LOCATION: global
+          VERTEX_ACCESS_TOKEN: ${{ steps.vertex-auth.outputs.access_token }}
           VERTEX_MODEL: ${{ vars.VERTEX_MODEL || 'gemini-3.5-flash-lite' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
