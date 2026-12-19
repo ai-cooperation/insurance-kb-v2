@@ -141,7 +141,12 @@ def main() -> None:
                 f"threshold={info['threshold']}d overdue+{info['overdue_days']}d"
             )
 
-    if not dry_run and (newly_overdue or recovered):
+    # Recovery alone is a success: per ops-inbox rules (automation.md) successes
+    # send no event. It rides along only when a new death already warrants a warn.
+    if recovered and not newly_overdue:
+        for sid, info in recovered:
+            print(f"  RECOVERED {sid}: {info['last']} (no event sent)")
+    if not dry_run and newly_overdue:
         lines = ["[Insurance KB] 資訊源健康告警"]
         if newly_overdue:
             lines.append("新逾期（該源可能默死）：")

@@ -773,18 +773,82 @@ def completion_budget(model: str, batch_length: int) -> int:
     return max(1200, batch_length * 300)
 
 
+# --- transient-error handling (2026-12-19, ops-inbox #49) -----------------
+# Groq gpt-oss-120b has TPM 8000: batch ~3 answers 429 "try again in 17s" and
+# Gemini often 503s. Rotating on those burned all 5 slots in seconds, marking
+# healthy slots dead for the whole run (64/90 batches failed). Transient
+# errors now wait and retry the SAME slot; only permanent ones rotate at once.
+_MAX_SLOT_RETRIES = 2        # per slot per batch, then rotate
+_MAX_429_WAIT = 30.0         # longer "try again in" = daily quota, rotate
+_DEFAULT_429_WAIT = 10.0     # 429 without a parseable wait hint
+_BACKOFF_503 = 7.0           # within 5-10s
+_COOLDOWN_429 = 60.0         # rotated-away slot is retried after this
+_COOLDOWN_503 = 30.0
+_MAX_TOTAL_WAIT = 600.0      # cumulative retry sleep per run (crawl timeout 60m)
+_RETRY_IN_RE = _re_mod.compile(
+    r"try again in\s+(?:(\d+(?:\.\d+)?)h)?\s*(?:(\d+(?:\.\d+)?)m(?!s))?\s*"
+    r"(?:(\d+(?:\.\d+)?)s)?\s*(?:(\d+(?:\.\d+)?)ms)?", _re_mod.I)
+
+
+def _status_of(exc) -> int | None:
+    code = getattr(exc, "status_code", None)
+    if code is None:
+        code = getattr(getattr(exc, "response", None), "status_code", None)
+    if isinstance(code, int):
+        return code
+    text = str(exc)
+    if "RESOURCE_EXHAUSTED" in text:
+        return 429
+    if "UNAVAILABLE" in text or text.lstrip().startswith("503"):
+        return 503
+    if text.lstrip().startswith("429"):
+        return 429
+    return None
+
+
+def _transient_wait(exc) -> float | None:
+    """Seconds to wait before retrying the same slot, or None if the error
+    is permanent (403/404/unknown model/...) or the wait is too long to be
+    worth holding the crawl (daily quota)."""
+    status = _status_of(exc)
+    if status == 503:
+        return _BACKOFF_503
+    if status != 429:
+        return None
+    headers = getattr(getattr(exc, "response", None), "headers", None)
+    if headers:
+        try:
+            ra = headers.get("retry-after") or headers.get("Retry-After")
+            if ra is not None:
+                wait = float(ra)
+                return wait if wait <= _MAX_429_WAIT else None
+        except (TypeError, ValueError):
+            pass
+    m = _RETRY_IN_RE.search(str(exc))
+    if m and any(m.groups()):
+        h, mi, sec, ms = (float(g) if g else 0.0 for g in m.groups())
+        wait = h * 3600 + mi * 60 + sec + ms / 1000
+        return wait if wait <= _MAX_429_WAIT else None
+    return _DEFAULT_429_WAIT
+
+
 def classify_llm_batch(
     articles: list,
     batch_size: int = 5,
     delay: float = 3.0,
+    sleep=time.sleep,
+    clock=time.monotonic,
+    max_total_wait: float = _MAX_TOTAL_WAIT,
 ) -> list:
     """Translate titles to Chinese via the provider cascade.
 
-    Any exception on a batch advances to the next (provider, model) slot
-    and retries the same batch there. JSON-parse failures keep originals
-    but do NOT advance (bad output != dead provider). When all slots are
-    exhausted, remaining articles stay untranslated and the failure-rate
-    alarm fires.
+    Transient errors (429/503) wait and retry the same slot up to
+    _MAX_SLOT_RETRIES times; a slot that still fails is cooled down and
+    retried on later batches, not killed. Permanent errors (403/404/unknown
+    model) and unusable output rotate immediately and mark the slot dead
+    for the run. When no slot can serve a batch, remaining articles stay
+    untranslated and the failure-rate alarm fires. sleep/clock are
+    injectable for tests; max_total_wait bounds cumulative retry waiting.
     """
     from src.translation_queue import mark_attempts
     articles = mark_attempts(articles)
@@ -798,8 +862,11 @@ def classify_llm_batch(
         _send_phase3_alarm("[Insurance KB] 翻譯 Phase 3 無可用 provider（API key 全缺）")
         return articles
 
-    slot_idx = 0
-    label, client, model = slots[slot_idx]
+    dead: set = set()          # permanent failures, for the whole run
+    cooldown: dict = {}        # idx -> clock() time it may be tried again
+    waited = 0.0
+    slot_idx = 0               # deepest slot used (for the alarm message)
+    label = slots[0][0]
     logger.info("Translation cascade: %d slots, starting with %s", len(slots), label)
 
     updated = []
@@ -810,49 +877,89 @@ def classify_llm_batch(
         batch = articles[start : start + batch_size]
         prompt = _build_llm_prompt(batch)
         total_batches += 1
-        logger.info(
-            "LLM batch %d-%d / %d [%s]",
-            start + 1, start + len(batch), len(articles), label,
-        )
 
         translated = False
-        while slot_idx < len(slots):
-            label, client, model = slots[slot_idx]
-            try:
-                extra = (
-                    {"reasoning_effort": "low"} if "gpt-oss" in model else None
-                )
-                response = client.chat.completions.create(
-                    model=model,
-                    messages=[
-                        {"role": "system", "content": _LLM_SYSTEM},
-                        {"role": "user", "content": prompt},
-                    ],
-                    temperature=0.3,
-                    # Reasoning models spend tokens thinking before the
-                    # array; 2000 returned EMPTY content on gpt-oss-120b.
-                    max_tokens=completion_budget(model, len(batch)),
-                    extra_body=extra,
-                )
-                from src.translation_usage import log_usage
-                log_usage(label, model, response, len(batch))
-                text = (response.choices[0].message.content or "").strip()
-                translations = _parse_llm_json(text)
-                if translations is not None:
-                    updated.extend(_merge_llm_results(batch, translations))
-                    translated = True
+        tried: set = set()
+        while True:
+            idx = next((i for i in range(len(slots))
+                        if i not in dead and i not in tried
+                        and cooldown.get(i, 0.0) <= clock()), None)
+            if idx is None:
+                # Nothing healthy left for this batch. If slots are only
+                # cooling down, wait for the earliest one (within budget).
+                pending = [cooldown[i] for i in range(len(slots))
+                           if i not in dead and i not in tried]
+                if not pending or waited >= max_total_wait:
                     break
-                # Unparseable/empty output is a slot-level defect for this
-                # prompt shape (reasoning-format models) — advance and
-                # retry the same batch on the next slot.
-                logger.warning(
-                    "Unusable output on %s for batch %d-%d — rotating",
-                    label, start + 1, start + len(batch),
-                )
-                slot_idx += 1
-            except Exception as exc:
-                logger.warning("Batch failed on %s: %s — rotating", label, exc)
-                slot_idx += 1
+                gap = max(0.0, min(pending) - clock())
+                gap = min(gap, max_total_wait - waited)
+                sleep(gap)
+                waited += gap
+                continue
+            tried.add(idx)
+            slot_idx = max(slot_idx, idx)
+            label, client, model = slots[idx]
+            logger.info(
+                "LLM batch %d-%d / %d [%s]",
+                start + 1, start + len(batch), len(articles), label,
+            )
+            retries = 0
+            while True:
+                try:
+                    extra = (
+                        {"reasoning_effort": "low"} if "gpt-oss" in model else None
+                    )
+                    response = client.chat.completions.create(
+                        model=model,
+                        messages=[
+                            {"role": "system", "content": _LLM_SYSTEM},
+                            {"role": "user", "content": prompt},
+                        ],
+                        temperature=0.3,
+                        # Reasoning models spend tokens thinking before the
+                        # array; 2000 returned EMPTY content on gpt-oss-120b.
+                        max_tokens=completion_budget(model, len(batch)),
+                        extra_body=extra,
+                    )
+                    from src.translation_usage import log_usage
+                    log_usage(label, model, response, len(batch))
+                    text = (response.choices[0].message.content or "").strip()
+                    translations = _parse_llm_json(text)
+                    if translations is not None:
+                        updated.extend(_merge_llm_results(batch, translations))
+                        translated = True
+                        break
+                    # Unparseable/empty output is a slot-level defect for this
+                    # prompt shape (reasoning-format models) — rotate.
+                    logger.warning(
+                        "Unusable output on %s for batch %d-%d — rotating",
+                        label, start + 1, start + len(batch),
+                    )
+                    dead.add(idx)
+                    break
+                except Exception as exc:
+                    wait = _transient_wait(exc)
+                    if wait is None:
+                        logger.warning("Batch failed on %s: %s — rotating "
+                                       "(permanent)", label, exc)
+                        dead.add(idx)
+                        break
+                    if retries >= _MAX_SLOT_RETRIES or waited + wait > max_total_wait:
+                        logger.warning(
+                            "Batch failed on %s: %s — retries/wait budget used, "
+                            "rotating (slot cools down)", label, str(exc)[:120])
+                        cooldown[idx] = clock() + (
+                            _COOLDOWN_503 if _status_of(exc) == 503 else _COOLDOWN_429)
+                        break
+                    retries += 1
+                    logger.warning(
+                        "Transient error on %s: %s — waiting %.1fs, retry %d/%d "
+                        "on same slot", label, str(exc)[:120], wait, retries,
+                        _MAX_SLOT_RETRIES)
+                    sleep(wait)
+                    waited += wait
+            if translated:
+                break
 
         if not translated:
             # Cascade fully exhausted — keep the rest untranslated.
@@ -870,7 +977,7 @@ def classify_llm_batch(
             break
 
         if start + batch_size < len(articles):
-            time.sleep(delay)
+            sleep(delay)
 
     if total_batches and failed_batches / total_batches > _PHASE3_ALARM_THRESHOLD:
         msg = (
