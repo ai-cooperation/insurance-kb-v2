@@ -129,7 +129,7 @@
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "gnews_us_nyl": {
   "status": "ok",
@@ -145,7 +145,7 @@
  },
  "gnews_us_pacific_life": {
   "status": "ok",
-  "last": "2026-12-17"
+  "last": "2026-12-19"
  },
  "gnews_us_lincoln": {
   "status": "ok",
@@ -204,7 +204,7 @@
   "last": "2026-12-19"
  },
  "gnews_hive_insurance": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-12-10"
  },
  "gnews_tw_insurance": {
@@ -213,7 +213,7 @@
  },
  "gnews_swissre": {
   "status": "ok",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "gnews_munichre": {
   "status": "ok",
@@ -273,7 +273,7 @@
  },
  "gnews_in_lifers_2": {
   "status": "ok",
-  "last": "2026-12-18"
+  "last": "2026-12-19"
  },
  "gnews_in_industry": {
   "status": "ok",
