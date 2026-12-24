@@ -16,12 +16,12 @@
   "last": "2026-12-23"
  },
  "gnews_sg_companies_2": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-12-17"
  },
  "gnews_sg_companies_3": {
-  "status": "overdue",
-  "last": "2026-12-17"
+  "status": "ok",
+  "last": "2026-12-23"
  },
  "gnews_sg_regulator": {
   "status": "ok",
@@ -57,7 +57,7 @@
  },
  "gnews_cn_companies_2": {
   "status": "ok",
-  "last": "2026-12-23"
+  "last": "2026-12-24"
  },
  "gnews_cn_companies_3": {
   "status": "ok",
@@ -77,7 +77,7 @@
  },
  "gnews_jp_companies_2": {
   "status": "ok",
-  "last": "2026-12-23"
+  "last": "2026-12-24"
  },
  "gnews_jp_companies_3": {
   "status": "ok",
@@ -101,7 +101,7 @@
  },
  "gnews_kr_companies_2": {
   "status": "ok",
-  "last": "2026-12-23"
+  "last": "2026-12-24"
  },
  "gnews_kr_companies_3": {
   "status": "ok",
@@ -113,11 +113,11 @@
  },
  "gnews_kr_digital": {
   "status": "ok",
-  "last": "2026-12-23"
+  "last": "2026-12-24"
  },
  "gnews_kr_industry": {
   "status": "ok",
-  "last": "2026-12-23"
+  "last": "2026-12-24"
  },
  "gnews_reinsurers": {
   "status": "ok",
@@ -125,7 +125,7 @@
  },
  "gnews_us_massmutual": {
   "status": "ok",
-  "last": "2026-12-21"
+  "last": "2026-12-23"
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
@@ -161,7 +161,7 @@
  },
  "gnews_us_tiaa": {
   "status": "ok",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "gnews_us_mutual_omaha": {
   "status": "ok",
@@ -217,7 +217,7 @@
  },
  "gnews_munichre": {
   "status": "ok",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "gnews_air": {
   "status": "ok",
@@ -236,7 +236,7 @@
   "last": "2026-12-18"
  },
  "gnews_greateastern": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-12-18"
  },
  "gnews_pingan": {
@@ -261,7 +261,7 @@
  },
  "gnews_tw_lifers": {
   "status": "ok",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "gnews_tw_lifers_2": {
   "status": "ok",
@@ -273,7 +273,7 @@
  },
  "gnews_in_lifers_2": {
   "status": "ok",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "gnews_in_industry": {
   "status": "ok",
@@ -297,7 +297,7 @@
  },
  "gnews_ph_lifers": {
   "status": "ok",
-  "last": "2026-12-22"
+  "last": "2026-12-23"
  },
  "gnews_my_lifers": {
   "status": "overdue",
@@ -329,7 +329,7 @@
  },
  "air_news": {
   "status": "ok",
-  "last": "2026-12-23"
+  "last": "2026-12-24"
  },
  "lia_sg": {
   "status": "ok",
