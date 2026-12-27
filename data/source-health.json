@@ -9,7 +9,7 @@
  },
  "gnews_insurtech": {
   "status": "ok",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "gnews_sg_companies_1": {
   "status": "ok",
@@ -61,7 +61,7 @@
  },
  "gnews_cn_companies_3": {
   "status": "ok",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "gnews_cn_harbour_life": {
   "status": "ok",
@@ -93,7 +93,7 @@
  },
  "gnews_jp_mini": {
   "status": "ok",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "gnews_kr_companies_1": {
   "status": "ok",
@@ -129,7 +129,7 @@
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
-  "last": "2026-12-24"
+  "last": "2026-12-26"
  },
  "gnews_us_nyl": {
   "status": "ok",
@@ -137,7 +137,7 @@
  },
  "gnews_us_metlife": {
   "status": "ok",
-  "last": "2026-12-24"
+  "last": "2026-12-25"
  },
  "gnews_us_prudential": {
   "status": "ok",
@@ -196,12 +196,12 @@
   "last": "2026-12-23"
  },
  "gnews_product_launch_en": {
-  "status": "ok",
+  "status": "overdue",
   "last": "2026-12-21"
  },
  "gnews_product_launch_zh": {
   "status": "ok",
-  "last": "2026-12-25"
+  "last": "2026-12-26"
  },
  "gnews_hive_insurance": {
   "status": "overdue",
@@ -245,7 +245,7 @@
  },
  "gnews_sompo": {
   "status": "ok",
-  "last": "2026-12-22"
+  "last": "2026-12-26"
  },
  "gnews_aia_hk": {
   "status": "ok",
@@ -321,7 +321,7 @@
  },
  "insnews_kr": {
   "status": "ok",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "ib_asia": {
   "status": "ok",
