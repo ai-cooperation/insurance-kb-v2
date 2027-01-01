@@ -121,7 +121,7 @@
  },
  "gnews_reinsurers": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_us_massmutual": {
   "status": "ok",
@@ -129,7 +129,7 @@
  },
  "gnews_us_northwestern_mutual": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_us_nyl": {
   "status": "ok",
@@ -157,15 +157,15 @@
  },
  "gnews_us_guardian": {
   "status": "ok",
-  "last": "2026-12-28"
+  "last": "2026-12-31"
  },
  "gnews_us_tiaa": {
   "status": "ok",
   "last": "2026-12-30"
  },
  "gnews_us_mutual_omaha": {
-  "status": "overdue",
-  "last": "2026-12-24"
+  "status": "ok",
+  "last": "2026-12-31"
  },
  "gnews_consultants": {
   "status": "ok",
@@ -185,7 +185,7 @@
  },
  "gnews_bloomberg_insurance": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_sina_insurance": {
   "status": "ok",
@@ -201,7 +201,7 @@
  },
  "gnews_product_launch_zh": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_hive_insurance": {
   "status": "ok",
@@ -217,15 +217,15 @@
  },
  "gnews_munichre": {
   "status": "ok",
-  "last": "2026-12-29"
+  "last": "2026-12-30"
  },
  "gnews_air": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_mas": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2027-01-01"
  },
  "gnews_hkia": {
   "status": "ok",
@@ -237,7 +237,7 @@
  },
  "gnews_greateastern": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_pingan": {
   "status": "ok",
@@ -245,7 +245,7 @@
  },
  "gnews_sompo": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_aia_hk": {
   "status": "ok",
@@ -261,7 +261,7 @@
  },
  "gnews_tw_lifers": {
   "status": "ok",
-  "last": "2026-12-31"
+  "last": "2027-01-01"
  },
  "gnews_tw_lifers_2": {
   "status": "ok",
@@ -277,7 +277,7 @@
  },
  "gnews_in_industry": {
   "status": "ok",
-  "last": "2026-12-30"
+  "last": "2026-12-31"
  },
  "gnews_id_lifers": {
   "status": "ok",
@@ -321,7 +321,7 @@
  },
  "insnews_kr": {
   "status": "ok",
-  "last": "2026-12-31"
+  "last": "2027-01-01"
  },
  "ib_asia": {
   "status": "overdue",
@@ -329,7 +329,7 @@
  },
  "air_news": {
   "status": "ok",
-  "last": "2026-12-31"
+  "last": "2027-01-01"
  },
  "lia_sg": {
   "status": "ok",
